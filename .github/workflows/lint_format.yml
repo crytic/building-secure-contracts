@@ -40,6 +40,9 @@ jobs:
         run: |
           rm -rf program-analysis/slither
 
-      - name: Run lint
-        run: |
-          npm run lint:format
+      - name: Check book formatting
+        run: npm run lint:format -- '!program-analysis/medusa/docs/src/**/*.md'
+
+      # Medusa uses Prettier 3, which formats nested lists differently from the book's Prettier 2.
+      - name: Check Medusa Markdown with Prettier 3
+        run: npx --yes prettier@3.10.1 --no-config --check 'program-analysis/medusa/docs/src/**/*.md'
